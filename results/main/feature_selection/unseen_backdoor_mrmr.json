@@ -1,0 +1,29 @@
+{
+ "held_out": "backdoor",
+ "selected_features": [
+  "cat__proto=tcp",
+  "cat__conn_state=REJ",
+  "cat__http_orig_mime_types=text/plain",
+  "cat__conn_state=S3",
+  "cat__service=dns",
+  "cat__proto=udp",
+  "cat__conn_state=S0",
+  "cat__service=http",
+  "cat__dns_query=testphp.vulnweb.com",
+  "cat__dns_query=www.mqtt-dashboard.com",
+  "cat__dns_query=<other>",
+  "cat__conn_state=S1",
+  "cat__dns_rejected=F",
+  "cat__conn_state=RSTOS0",
+  "cat__conn_state=RSTRH",
+  "cat__conn_state=SHR",
+  "cat__conn_state=RSTO",
+  "num__dns_qtype",
+  "cat__conn_state=S2",
+  "cat__dns_AA=T",
+  "cat__conn_state=SF",
+  "cat__dns_rejected=T",
+  "cat__proto=icmp"
+ ],
+ "sample_size": 100000
+}

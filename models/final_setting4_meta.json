@@ -1,0 +1,72 @@
+{
+ "raw_columns": [
+  "ts",
+  "src_port",
+  "dst_port",
+  "duration",
+  "src_bytes",
+  "dst_bytes",
+  "missed_bytes",
+  "src_pkts",
+  "src_ip_bytes",
+  "dst_pkts",
+  "dst_ip_bytes",
+  "dns_qclass",
+  "dns_qtype",
+  "dns_rcode",
+  "http_request_body_len",
+  "http_response_body_len",
+  "http_status_code",
+  "conn_state",
+  "dns_AA",
+  "dns_RA",
+  "dns_RD",
+  "dns_query",
+  "dns_rejected",
+  "http_method",
+  "http_orig_mime_types",
+  "http_referrer",
+  "http_resp_mime_types",
+  "http_trans_depth",
+  "http_uri",
+  "http_user_agent",
+  "http_version",
+  "proto",
+  "service",
+  "ssl_cipher",
+  "ssl_established",
+  "ssl_issuer",
+  "ssl_resumed",
+  "ssl_subject",
+  "ssl_version",
+  "weird_addl",
+  "weird_name",
+  "weird_notice",
+  "src_ip",
+  "dst_ip"
+ ],
+ "binary": {
+  "description": "Setting 4 pipeline: TonPrep (train-only fit, identifiers/time removed) + mRMR 23 features + Decision Tree (Gini), seed 1",
+  "test_f1": 0.7944430151788011,
+  "classes": [
+   "normal",
+   "attack"
+  ]
+ },
+ "multiclass": {
+  "description": "Setting 4 pipeline: TonPrep (train-only fit, identifiers/time removed) + no feature engineering + Decision Tree (Gini), seed 1",
+  "test_macro_f1": 0.7863998779065774,
+  "classes": [
+   "backdoor",
+   "ddos",
+   "dos",
+   "injection",
+   "mitm",
+   "normal",
+   "password",
+   "ransomware",
+   "scanning",
+   "xss"
+  ]
+ }
+}

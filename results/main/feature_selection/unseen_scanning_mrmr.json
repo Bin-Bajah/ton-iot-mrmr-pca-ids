@@ -1,0 +1,29 @@
+{
+ "held_out": "scanning",
+ "selected_features": [
+  "cat__conn_state=REJ",
+  "cat__conn_state=S3",
+  "cat__service=http",
+  "cat__conn_state=S0",
+  "cat__proto=tcp",
+  "cat__proto=udp",
+  "cat__service=dns",
+  "cat__dns_query=testphp.vulnweb.com",
+  "cat__dns_query=www.mqtt-dashboard.com",
+  "cat__dns_query=<other>",
+  "cat__conn_state=S1",
+  "cat__dns_rejected=F",
+  "cat__conn_state=RSTRH",
+  "cat__conn_state=SHR",
+  "cat__conn_state=S2",
+  "num__dns_qtype",
+  "cat__dns_AA=T",
+  "cat__conn_state=OTH",
+  "cat__dns_rejected=T",
+  "cat__conn_state=SF",
+  "cat__dns_query=a2z3kk2ebqzso7.iot.ap-southeast-2.amazonaws.com",
+  "cat__ssl_resumed=F",
+  "cat__proto=icmp"
+ ],
+ "sample_size": 100000
+}
