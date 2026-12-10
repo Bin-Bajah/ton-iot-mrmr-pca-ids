@@ -1,10 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 numpy==2.2.3
 pandas==2.2.3
-scipy
+scipy==1.15.1
 scikit-learn==1.6.1
-matplotlib
-torch
-mrmr_selection==0.2.8
-joblib
-pyarrow
-streamlit
+matplotlib==3.10.0
+torch==2.15.0+cpu
+mrmr-selection==0.2.8
+joblib==1.4.2
+pyarrow==26.0.1
+streamlit==1.68.0
+threadpoolctl==3.5.0

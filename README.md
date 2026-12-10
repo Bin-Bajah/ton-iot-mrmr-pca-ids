@@ -1,30 +1,29 @@
-# Re-evaluating mRMR and PCA Feature Engineering for IoT Intrusion Detection on ToN-IoT
+﻿# Re-evaluating mRMR and PCA Feature Engineering for IoT Intrusion Detection on ToN-IoT
 
 Unseen attacks and end-to-end computational cost. Reference study: Alsharari and Mostafa (2024, IJISAE 12(4)).
 
+## Quick start (Windows)
+1. Install Python 3.11 (https://www.python.org/downloads/release/python-3119/); tick "Add python.exe to PATH".
+2. Download this repository (Code > Download ZIP), unzip it, and double-click `setup.bat` (one-time install, a few minutes).
+3. Double-click `run_dashboard.bat`. The dashboard opens at http://localhost:8501.
+4. On the "New Traffic Prediction" page, upload `sample_data/sample_traffic.csv` to score traffic with the saved Setting 4 pipelines.
+
+All results, tables, charts, the working dataset (data/interim/work) and the saved models (models/) are included, so the dashboard works without re-running any experiment.
+
+## Contents
+- `app.py`: Streamlit dashboard (nine modules)
+- `src/`: pipeline code (`ids_lib.py` core; `run_main.py`, `run_unseen.py`, `run_timing.py`, `run_stats.py`, table and chart scripts). `src/archive/` holds earlier pilot and patch scripts kept for the record; they are not part of the final pipeline.
+- `data/interim/work/`: the 461,043-record working dataset and the split definitions
+- `results/main/`: results CSVs, tables, statistics, charts, feature-selection files and per-run predictions
+- `models/`: final Setting 4 pipelines (binary: mRMR + Decision Tree; multiclass: Decision Tree)
+- `docs/`: thesis Chapters 3 and 4 (Word), where included
+- `DEVIATIONS.md`: every deviation from the specified plan and every caveat. Please read it before citing numbers.
+
 ## Design
-- Working dataset: 461,043 records (normal 300,000; backdoor, ddos, dos, injection, password, ransomware, scanning, xss 20,000 each; mitm 1,043), drawn with seed 42 by two-pass stratified reservoir sampling from the merged ToN-IoT processed network data (23 CSVs, 22,339,021 records).
-- Settings: 1 = preprocessing fitted on all data, IDs/time kept, random 70:30 (LEAKY, reference-style); 2 = train-only fit, IDs kept; 3 = train-only fit, IDs removed; 4 = train-only fit, IDs removed, per-class temporal 70:30.
-- Strategies: S0 none; S1 mRMR (23 binary / 31 multiclass features, 100,000-record stratified sample); S2 PCA (18 components).
-- Classifiers: GaussianNB, KNN (k=5), Decision Tree, Linear SVM, AdaBoost (50), Bagging Trees (50), LSTM (200 units, 10 epochs).
-- Unseen attacks: nine experiments, one attack type held out each, Setting 4 preprocessing, seed 1.
-- See DEVIATIONS.md for every deviation and caveat.
+Working dataset of 461,043 records (normal 300,000; eight attack types 20,000 each; mitm 1,043), drawn with seed 42 from the merged ToN-IoT network data (22,339,021 records). Four settings: 1 = preprocessing fitted on all data, identifiers kept, random split (LEAKY, reference-style); 2 = train-only fit; 3 = identifiers removed; 4 = identifiers removed plus per-class temporal split. Strategies: S0 none, S1 mRMR, S2 PCA (18 components). Classifiers: GaussianNB, KNN, Decision Tree, Linear SVM, AdaBoost, Bagging Trees, LSTM.
 
-## Layout
-- src/: pipeline code (ids_lib.py core; run_main.py, run_unseen.py, run_timing.py, make_tables*.py, run_stats.py, charts.py, fit_final.py)
-- app.py: Streamlit dashboard (nine pages)
-- results/main/: results CSVs, tables/, stats/, charts/, feature_selection/
-- models/: final Setting 4 pipelines (binary: mRMR + Decision Tree; multiclass: Decision Tree)
-- data/ is NOT included. Place the merged ToN-IoT data and run src/prepare_work_data.py to create data/interim/work/.
-
-## Run
-    python -m venv venv
-    venv\Scripts\activate
-    pip install -r requirements.txt
-    python src/prepare_work_data.py
-    python src/run_main.py --classifiers DecisionTree GaussianNB LinearSVM AdaBoost BaggingTrees KNN --seeds 1 2 3 4 5
-    python src/run_unseen.py --classifiers DecisionTree --strategies S0 S1 S2
-    python src/make_tables.py
-    python -m streamlit run app.py
-
-Heavy runs (Bagging, KNN, LSTM) take hours on 2 threads. Runners save after every finished combination and skip finished work on rerun.
+## Re-running experiments (optional, hours)
+    venv\Scripts\python.exe src\run_main.py --classifiers DecisionTree GaussianNB LinearSVM --seeds 1 2 3 4 5
+    venv\Scripts\python.exe src\run_unseen.py --classifiers DecisionTree --strategies S0 S1 S2
+    venv\Scripts\python.exe src\make_tables.py
+Runners save after every finished combination and skip finished work on rerun. Bagging, KNN and the LSTM take hours on two CPU threads. To rebuild the working dataset from the raw ToN-IoT CSVs, use `src/prepare_work_data.py` (the raw data are not included).

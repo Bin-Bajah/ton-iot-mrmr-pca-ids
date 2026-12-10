@@ -1,0 +1,12 @@
+split,train,test
+random_binary_seed1,322730,138313
+random_multiclass_seed1,322730,138313
+random_binary_seed2,322730,138313
+random_multiclass_seed2,322730,138313
+random_binary_seed3,322730,138313
+random_multiclass_seed3,322730,138313
+random_binary_seed4,322730,138313
+random_multiclass_seed4,322730,138313
+random_binary_seed5,322730,138313
+random_multiclass_seed5,322730,138313
+setting4_temporal,323006,138037

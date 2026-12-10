@@ -1,7 +1,3 @@
 venv/
 __pycache__/
 *.pyc
-data/
-results/main/preds/
-*.npz
-test_upload.csv
